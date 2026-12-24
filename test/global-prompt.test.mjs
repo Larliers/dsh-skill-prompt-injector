@@ -16,6 +16,8 @@ test('全局注入作为系统提示段进入组装结果，停用后消失', as
   t.after(async () => { const target = resolve(dir); assert.ok(target.startsWith(cache + sep)); await rm(target, { recursive: true, force: true }); });
   const ctx = new Context();
   const typert = await ctx.plugin(TypertRegistry);
+  // DSH 0.3: SystemPrompt 依赖 sessionProjections 服务注册段落准入
+  ctx.provide('sessionProjections', { register: () => ({ stateOf: () => undefined }) });
   const prompt = await ctx.plugin(SystemPrompt);
   const fiber = await ctx.plugin(plugin, { dataDirectory: dir });
   try {

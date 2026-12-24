@@ -44,7 +44,7 @@ export class DashboardService extends TypertRemoteService {
     void this.storage.load().then(state => globalMirror.set(state)).catch(() => {});
   }
   @Remote
-  async health() { return { version: '0.2.0', systemPrompt: this.ctx.get('systemPrompt') !== undefined }; }
+  async health() { return { version: '0.3.0', systemPrompt: this.ctx.get('systemPrompt') !== undefined }; }
   @Remote
   async read() { const state = await this.storage.load(); globalMirror.set(state); return state; }
   @Remote
